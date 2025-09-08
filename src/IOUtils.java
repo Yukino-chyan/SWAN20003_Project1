@@ -1,3 +1,4 @@
+import bagel.Font;
 import bagel.util.Point;
 
 import java.io.*;
@@ -28,5 +29,10 @@ public class IOUtils {
     public static Point parseCoords(String coords) {
         String[] coordinates = coords.split(",");
         return new Point(Double.parseDouble(coordinates[0]), Double.parseDouble(coordinates[1]));
+    }
+    public static Doors parseDoors(String coords) {
+        String[] coordinates = coords.split(",");
+        RoomType to = RoomType.toRoomType(coordinates[2]);
+        return new Doors(new Point(Double.parseDouble(coordinates[0]),Double.parseDouble(coordinates[1])),to);
     }
 }
