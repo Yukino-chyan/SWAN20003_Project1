@@ -14,4 +14,7 @@ public class Wall {
     public void show() {
         wallImage.draw(pos.x, pos.y);
     }
+    public Boolean clash(Player player){
+        return rect.intersects(player.getterBounds());
+    }
 }

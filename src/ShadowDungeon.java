@@ -12,7 +12,10 @@ public class ShadowDungeon extends AbstractGame {
 
     private final Properties GAME_PROPS;
     private final Properties MESSAGE_PROPS;
-    private Room prepRoom,roomA,roomB,endRoom,currentRoom;
+    private Room currentRoom;
+    private PrepRoom prepRoom;
+    private BattleRoom roomA,roomB;
+    private EndRoom endRoom;
     private Player player;
     private final Map<RoomType, Room> rooms = new EnumMap<>(RoomType.class);
     public ShadowDungeon(Properties gameProps, Properties messageProps) {
@@ -62,25 +65,14 @@ public class ShadowDungeon extends AbstractGame {
         if (input.wasPressed(Keys.ESCAPE)) {
             Window.close();
         }
-        Rectangle rectangle = player.getPlayerPos(input);
-        player.setterBounds(rectangle);
-        double heightPlayer = rectangle.bottom()-rectangle.top();
-        double weightPlayer = rectangle.right()-rectangle.left();
-        if(input.isDown(Keys.W)){
-            player.setterPosy(max(heightPlayer/2.0,player.getterPosy()-player.getterSpeed()));
-        }
-        if(input.isDown(Keys.A)){
-            player.setterPosx(max(weightPlayer/2.0,player.getterPosx()-player.getterSpeed()));
-        }
-        if(input.isDown(Keys.S)){
-            player.setterPosy(min(Window.getHeight()-heightPlayer/2.0,player.getterPosy()+player.getterSpeed()));
-        }
-        if(input.isDown(Keys.D)){
-            player.setterPosx(min(Window.getWidth()-weightPlayer/2.0,player.getterPosx()+player.getterSpeed()));
-        }
+        List<Wall> solid = new ArrayList<>();
+        if(currentRoom == roomA) solid = roomA.getWalls();
+        if(currentRoom == roomB) solid = roomB.getWalls();
         if(input.isDown(Keys.R)){
             prepRoom.getSecDoors().setterOpen();
         }
+        player.setterBounds(player.getPlayerPos(input));
+        player.move(input,solid);
         int val = currentRoom.clashTest(player);
         if(val == 1){
             Doors clashDoor = currentRoom.getPriDoors();
@@ -99,6 +91,7 @@ public class ShadowDungeon extends AbstractGame {
             currentRoom = toRoom;
             currentRoom.entry(player,false);
         }
+        if(player.getWin() == 1) endRoom.setWinFlag(true);
         currentRoom.show(input);
         player.show(input);
     }

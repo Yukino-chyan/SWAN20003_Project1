@@ -2,7 +2,11 @@ import bagel.*;
 import bagel.Image;
 import bagel.util.Point;
 import bagel.util.Rectangle;
+
+import java.util.List;
 import java.util.Properties;
+
+import static java.lang.Math.*;
 
 public class Player {
     private final Image playerLeft = new Image("res/player_left.png");
@@ -43,6 +47,63 @@ public class Player {
         messegeCoin.show();
         messegeHealth.show();
     }
+    public void move(Input input, List<Wall> walls){
+        double dx = 0, dy = 0;
+        if (input.isDown(Keys.W)) dy -= speed;
+        if (input.isDown(Keys.S)) dy += speed;
+        if (input.isDown(Keys.A)) dx -= speed;
+        if (input.isDown(Keys.D)) dx += speed;
+        if (dx != 0){
+            double old = playerPos.x;
+            setterPosx(old + dx);
+            setterBounds(getPlayerPos(input));
+            for (Wall wall : walls){
+                if (wall.clash(this)){
+                    setterPosx(old);
+                    setterBounds(getPlayerPos(input));
+                    break;
+                }
+            }
+            clampX(input);
+        }
+        if (dy != 0){
+            double old = playerPos.y;
+            setterPosy(old + dy);
+            setterBounds(getPlayerPos(input));
+
+            for (Wall wall : walls){
+                if (wall.clash(this)){
+                    setterPosy(old);
+                    setterBounds(getPlayerPos(input));
+                    break;
+                }
+            }
+            clampY(input);
+        }
+    }
+    private void clampX(Input input) {
+        Rectangle b = getterBounds();
+        double halfW = (b.right() - b.left()) / 2.0;
+        if (b.left() < 0) {
+            setterPosx(halfW);
+            setterBounds(getPlayerPos(input));
+        }
+        else if (b.right() > Window.getWidth()) {
+            setterPosx(Window.getWidth() - halfW);
+            setterBounds(getPlayerPos(input));
+        }
+    }
+    private void clampY(Input input) {
+        Rectangle b = getterBounds();
+        double halfH = (b.bottom() - b.top()) / 2.0;
+        if (b.top() < 0) {
+            setterPosy(halfH);
+            setterBounds(getPlayerPos(input));
+        } else if (b.bottom() > Window.getHeight()) {
+            setterPosy(Window.getHeight() - halfH);
+            setterBounds(getPlayerPos(input));
+        }
+    }
     public void setterPosx (double x){
         playerPos = new Point(x,playerPos.y);
     }
@@ -63,6 +124,12 @@ public class Player {
     }
     public Rectangle getterBounds(){
         return bounds;
+    }
+    public int getWin(){
+        return win;
+    }
+    public void setWin(int win){
+        this.win = win;
     }
     public Rectangle getPlayerPos(Input input){
         if(input.getMouseX()>playerPos.x){

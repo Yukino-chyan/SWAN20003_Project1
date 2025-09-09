@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Properties;
 import bagel.Window;
+import bagel.util.Rectangle;
+
 public class BattleRoom implements Room {
     private Boolean gateDelay = false;
     private Doors priDoor,secDoor;
@@ -31,6 +33,9 @@ public class BattleRoom implements Room {
     }
     public Doors getPriDoors() { return priDoor; }
     public Doors getSecDoors() { return secDoor; }
+    public List<Wall> getWalls() {
+        return walls;
+    }
     public void show(Input input){
         bg.draw(width/2.0,height/2.0);
         priDoor.show();
@@ -46,8 +51,9 @@ public class BattleRoom implements Room {
         if(secDoor.clash(player) && secDoor.getOpen() && gateDelay) return 3;
         if(enemy.clash(player) && enemy.isAlive()) {
             enemy.dead(); priDoor.setterOpen(); secDoor.setterOpen();
-            player.win ++ ;
+            player.setWin(player.getWin()+1);
         }
+        for(River r : rivers) { if(r.clash()) }
         return 0;
     }
     public void setterGateDelay(Boolean b) {

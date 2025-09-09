@@ -38,8 +38,13 @@ public class EndRoom implements Room {
         if(!winFlag) gameoverMessege.show();
         else congratesMessege.show();
     }
+    public void setWinFlag(boolean winFlag) {
+        this.winFlag = winFlag;
+        if(winFlag) doorToB.setterOpen();
+    }
     public Doors getPriDoors() { return doorToB; }
     public Doors getSecDoors() { return doorToB; }
+
     public int clashTest(Player player) {
         if(!doorToB.clash(player)) { gateDelay = true; }
         if(doorToB.clash(player) && gateDelay) return 1;
