@@ -7,6 +7,7 @@ public class TreasureBox {
     private Image treasureBoxImage = new Image("res/treasure_box.png");
     private int num;
     private Rectangle rect;
+    private Boolean open = false;
     TreasureBox(Point pos,int num) {
         this.pos = pos;
         this.num = num;
@@ -14,6 +15,18 @@ public class TreasureBox {
     }
     public void show() {
         treasureBoxImage.draw(pos.x, pos.y);
+    }
+    public Boolean clash(Player player) {
+        return rect.intersects(player.getterBounds());
+    }
+    public int getNum() {
+        return num;
+    }
+    public Boolean getOpen() {
+        return open;
+    }
+    public void setOpen(Boolean open) {
+        this.open = open;
     }
 }
 

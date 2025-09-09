@@ -81,8 +81,8 @@ public class ShadowDungeon extends AbstractGame {
             currentRoom = toRoom;
             currentRoom.entry(player,true);
         }
-        else if(val == 2){
-
+        else if(val == 2 || player.getHealth() == 0){
+            player.reset();
         }
         else if(val == 3){
             Doors clashDoor = currentRoom.getSecDoors();
@@ -90,6 +90,18 @@ public class ShadowDungeon extends AbstractGame {
             Room toRoom = rooms.get(to);
             currentRoom = toRoom;
             currentRoom.entry(player,false);
+        }
+        else if(val == 4){ player.injured(); }
+        else if(val == 5){
+            List<TreasureBox> treasureBoxes = new ArrayList<>();
+            if(currentRoom == roomA) treasureBoxes = roomA.getTreasureBoxes();
+            if(currentRoom == roomB) treasureBoxes = roomB.getTreasureBoxes();
+            for(TreasureBox tmp : treasureBoxes) {
+                if(tmp.clash(player) && input.isDown(Keys.K) && !tmp.getOpen()){
+                    player.getTreasure(tmp);
+                    tmp.setOpen(true);
+                }
+            }
         }
         if(player.getWin() == 1) endRoom.setWinFlag(true);
         currentRoom.show(input);

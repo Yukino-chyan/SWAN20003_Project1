@@ -41,7 +41,7 @@ public class BattleRoom implements Room {
         priDoor.show();
         secDoor.show();
         if(gateDelay && enemy.isAlive()) enemy.show();
-        for(TreasureBox t:treasureBoxes) t.show();
+        for(TreasureBox t:treasureBoxes) if(!t.getOpen()) t.show();
         for(Wall w:walls) { w.show(); }
         for(River r : rivers) { r.show(); }
     }
@@ -53,7 +53,8 @@ public class BattleRoom implements Room {
             enemy.dead(); priDoor.setterOpen(); secDoor.setterOpen();
             player.setWin(player.getWin()+1);
         }
-        for(River r : rivers) { if(r.clash()) }
+        for(River r : rivers) { if(r.clash(player)) return 4; }
+        for(TreasureBox t:treasureBoxes) { if(t.clash(player)) return 5; }
         return 0;
     }
     public void setterGateDelay(Boolean b) {
@@ -61,6 +62,9 @@ public class BattleRoom implements Room {
     }
     public boolean getterGateDelay() {
         return this.gateDelay;
+    }
+    public List<TreasureBox> getTreasureBoxes() {
+        return treasureBoxes;
     }
     public void entry(Player player,Boolean backflag) {
         if(backflag) {

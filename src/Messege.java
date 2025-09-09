@@ -2,6 +2,8 @@ import bagel.Font;
 import bagel.Window;
 import bagel.util.Point;
 
+import java.util.Locale;
+
 public class Messege {
     private String messege;
     private Point pos;
@@ -16,8 +18,11 @@ public class Messege {
         else this.num = -1.0;
         this.centerX=centerX;
     }
+    public void setNum(double num) {
+        this.num = num;
+    }
     public void show (){
-        String output = messege + ( num != -1.0 ? " : "+num : "" );
+        String output = messege + ( num != -1.0 ? " : "+ String.format(Locale.ROOT, "%.2f", num) : "" );
         double drawX = centerX == true ? (Window.getWidth()- font.getWidth(messege))/2 : pos.x;
         font.drawString(output,drawX,pos.y);
     }

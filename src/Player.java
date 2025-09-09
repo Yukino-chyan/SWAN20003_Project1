@@ -14,7 +14,7 @@ public class Player {
     private final Properties GAME_PROPS;
     private final Properties MESSAGE_PROPS;
     private int coin,speed;
-    private double health;
+    private double health,hurtPerFrame;
     private Rectangle bounds;
     private int win = 0;
     Messege messegeCoin,messegeHealth;
@@ -36,6 +36,7 @@ public class Player {
                 new Font(GAME_PROPS.getProperty("font"),Integer.parseInt(GAME_PROPS.getProperty("playerStats.fontSize"))),
                 IOUtils.parseCoords(GAME_PROPS.getProperty("healthStat")), health, false
         );
+        hurtPerFrame = Double.parseDouble(GAME_PROPS.getProperty("riverDamagePerFrame"));
     }
     public void show(Input input){
         if(input.getMouseX()>playerPos.x){
@@ -137,4 +138,16 @@ public class Player {
         }
         else return playerRight.getBoundingBoxAt(playerPos);
     }
+    public void injured(){
+        health -= hurtPerFrame;
+        messegeHealth.setNum(health);
+    }
+    public void getTreasure(TreasureBox tmp){
+        coin += tmp.getNum();
+        messegeCoin.setNum(coin);
+    }
+    public double getHealth(){
+        return health;
+    }
+    
 }
