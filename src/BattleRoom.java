@@ -10,6 +10,7 @@ import java.util.Optional;
 import java.util.Properties;
 import bagel.Window;
 public class BattleRoom implements Room {
+    private Boolean gateDelay = false;
     private Doors priDoor,secDoor;
     private List<TreasureBox> treasureBoxes;
     private KeyBulletKin enemy;
@@ -34,9 +35,27 @@ public class BattleRoom implements Room {
         bg.draw(width/2.0,height/2.0);
         priDoor.show();
         secDoor.show();
-        enemy.show();
-        for(TreasureBox t:treasureBoxes) t.show();
+        if(gateDelay) enemy.show();
+        if(gateDelay) for(TreasureBox t:treasureBoxes) t.show();
         for(Wall w:walls) { w.show(); }
         for(River r : rivers) { r.show(); }
+    }
+    public int clashTest(Player player) {
+        if(!priDoor.clash(player) && !secDoor.clash(player)) gateDelay = true;
+        if(priDoor.clash(player) && priDoor.getOpen() && gateDelay ) return 1;
+        if(secDoor.clash(player) && secDoor.getOpen() && gateDelay) return 3;
+        
+        return 0;
+    }
+    public void setterGateDelay(Boolean b) {
+        this.gateDelay = b;
+    }
+    public boolean getterGateDelay() {
+        return this.gateDelay;
+    }
+    public void entry(Player player) {
+        player.setterPosx(priDoor.getPosX());
+        player.setterPosy(priDoor.getPosY());
+        gateDelay = false;
     }
 }

@@ -11,6 +11,7 @@ public class Player {
     private final Properties MESSAGE_PROPS;
     private int coin,speed;
     private double health;
+    private Rectangle bounds;
     Messege messegeCoin,messegeHealth;
     Point playerPos;
     public Player (Point playerPos,int coin,int health,int speed,Properties GAME_PROPS,Properties MESSAGE_PROPS) {
@@ -47,6 +48,9 @@ public class Player {
     public void setterPosy (double y){
         playerPos = new Point(playerPos.x,y);
     }
+    public void setterBounds(Rectangle bounds){
+        this.bounds = bounds;
+    }
     public double getterPosx (){
         return playerPos.x;
     }
@@ -55,6 +59,9 @@ public class Player {
     }
     public double getterSpeed(){
         return speed;
+    }
+    public Rectangle getterBounds(){
+        return bounds;
     }
     public Rectangle getPlayerPos(Input input){
         if(input.getMouseX()>playerPos.x){

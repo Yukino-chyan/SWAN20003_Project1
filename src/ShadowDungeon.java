@@ -3,10 +3,7 @@ import bagel.util.Point;
 import bagel.util.Rectangle;
 
 import java.lang.reflect.Member;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.Properties;
+import java.util.*;
 
 import static java.lang.Math.max;
 import static java.lang.Math.min;
@@ -17,6 +14,7 @@ public class ShadowDungeon extends AbstractGame {
     private final Properties MESSAGE_PROPS;
     private Room prepRoom,roomA,roomB,endRoom,currentRoom;
     private Player player;
+    private final Map<RoomType, Room> rooms = new EnumMap<>(RoomType.class);
     public ShadowDungeon(Properties gameProps, Properties messageProps) {
         super(Integer.parseInt(gameProps.getProperty("window.width")),
                 Integer.parseInt(gameProps.getProperty("window.height")),
@@ -49,6 +47,10 @@ public class ShadowDungeon extends AbstractGame {
         tmpWalls = IOUtils.parseWalls(GAME_PROPS.getProperty("wall.B"));
         tmpRivers = IOUtils.parseRivers(GAME_PROPS.getProperty("river.B"));
         roomB = new BattleRoom(tmpPri,tmpSec,tmpTreasure,enemy,tmpWalls,tmpRivers);
+        rooms.put(RoomType.PREP,prepRoom);
+        rooms.put(RoomType.END,endRoom);
+        rooms.put(RoomType.A,roomA);
+        rooms.put(RoomType.B,roomB);
         currentRoom = prepRoom;
     }
     /**
@@ -61,6 +63,7 @@ public class ShadowDungeon extends AbstractGame {
             Window.close();
         }
         Rectangle rectangle = player.getPlayerPos(input);
+        player.setterBounds(rectangle);
         double heightPlayer = rectangle.bottom()-rectangle.top();
         double weightPlayer = rectangle.right()-rectangle.left();
         if(input.isDown(Keys.W)){
@@ -78,7 +81,13 @@ public class ShadowDungeon extends AbstractGame {
         if(input.isDown(Keys.R)){
             prepRoom.getSecDoors().setterOpen();
         }
-        
+        if(currentRoom.clashTest(player) == 1){
+            Doors clashDoor = currentRoom.getPriDoors();
+            RoomType to = clashDoor.getToRoom();
+            Room toRoom = rooms.get(to);
+            currentRoom = toRoom;
+            toRoom.entry(player);
+        }
         currentRoom.show(input);
         player.show(input);
     }

@@ -13,4 +13,7 @@ public class Restart_Area {
     public void show (){
         restartImage.draw(restartPos.x, restartPos.y);
     }
+    public Boolean clash(Player player) {
+        return rect.intersects(player.getterBounds());
+    }
 }

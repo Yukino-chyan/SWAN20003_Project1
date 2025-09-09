@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.Properties;
 import bagel.Window;
 public class PrepRoom implements Room {
+    private Boolean gateDelay = false;
     private final Properties GAME_PROPS;
     private final Properties MESSAGE_PROPS;
     private Doors doorToA;
@@ -38,4 +39,15 @@ public class PrepRoom implements Room {
     }
     public Doors getPriDoors() { return doorToA; }
     public Doors getSecDoors() { return doorToA; }
+    public int clashTest(Player player) {
+        if(doorToA.clash(player) && doorToA.getOpen() && gateDelay) return 1;
+        if(restartArea.clash(player)) return 2;
+        gateDelay = true;
+        return 0;
+    }
+    public void entry(Player player) {
+        player.setterPosx(doorToA.getPosX());
+        player.setterPosy(doorToA.getPosY());
+        gateDelay = false;
+    }
 }

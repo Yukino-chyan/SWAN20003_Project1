@@ -11,4 +11,6 @@ public interface Room {
     void show(Input input);
     Doors getPriDoors();
     Doors getSecDoors();
+    int clashTest(Player player);
+    void entry(Player player);
 }
