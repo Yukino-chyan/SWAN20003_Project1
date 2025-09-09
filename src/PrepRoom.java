@@ -10,12 +10,11 @@ public class PrepRoom implements Room {
     private final Properties GAME_PROPS;
     private final Properties MESSAGE_PROPS;
     private Doors doorToA;
-    private final Image restartImg = new Image("res/restart_area.png");
-    private final Point restartPos;
+    private Restart_Area restartArea;
     private Messege title,moveMessege;
     public PrepRoom(Doors doorToA,Point restartPos,Properties GAME_PROPS, Properties MESSAGE_PROPS) {
         this.doorToA = doorToA;
-        this.restartPos = restartPos;
+        this.restartArea = new Restart_Area(restartPos);
         this.GAME_PROPS = GAME_PROPS;
         this.MESSAGE_PROPS = MESSAGE_PROPS;
         title = new Messege(
@@ -32,7 +31,7 @@ public class PrepRoom implements Room {
     public RoomType id() { return RoomType.PREP; }
     public void show(Input input) {
         bg.draw(width/2,height/2);
-        restartImg.draw(restartPos.x,restartPos.y);
+        restartArea.show();
         doorToA.show();
         title.show();
         moveMessege.show();

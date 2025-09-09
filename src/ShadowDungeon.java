@@ -14,7 +14,7 @@ public class ShadowDungeon extends AbstractGame {
 
     private final Properties GAME_PROPS;
     private final Properties MESSAGE_PROPS;
-    private Room prepRoom,roomA,roomB,endRoom,restartRoom,currentRoom;
+    private Room prepRoom,roomA,roomB,endRoom,currentRoom;
     private Player player;
     public ShadowDungeon(Properties gameProps, Properties messageProps) {
         super(Integer.parseInt(gameProps.getProperty("window.width")),
@@ -32,6 +32,8 @@ public class ShadowDungeon extends AbstractGame {
         Doors tmp = IOUtils.parseDoors(GAME_PROPS.getProperty("door.prep"));
         Point restartPos = IOUtils.parseCoords(GAME_PROPS.getProperty("restartarea.prep"));
         prepRoom = new PrepRoom(tmp,restartPos,GAME_PROPS,MESSAGE_PROPS);
+        tmp = IOUtils.parseDoors(GAME_PROPS.getProperty("door.end"));
+        endRoom =  new EndRoom(tmp,restartPos,GAME_PROPS,MESSAGE_PROPS);
         Doors tmpPri = IOUtils.parseDoors(GAME_PROPS.getProperty("primarydoor.A"));
         Doors tmpSec = IOUtils.parseDoors(GAME_PROPS.getProperty("secondarydoor.A"));
         List<TreasureBox> tmpTreasure = IOUtils.parseTreasureBox(GAME_PROPS.getProperty("treasurebox.A"));
@@ -46,7 +48,7 @@ public class ShadowDungeon extends AbstractGame {
         tmpWalls = IOUtils.parseWalls(GAME_PROPS.getProperty("wall.B"));
         tmpRivers = IOUtils.parseRivers(GAME_PROPS.getProperty("river.B"));
         roomB = new BattleRoom(tmpPri,tmpSec,tmpTreasure,enemy,tmpWalls,tmpRivers);
-        currentRoom = roomB;
+        currentRoom = endRoom;
     }
     /**
      * Render the relevant screen based on the keyboard input given by the user and the status of the gameplay.
