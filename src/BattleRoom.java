@@ -35,8 +35,8 @@ public class BattleRoom implements Room {
         bg.draw(width/2.0,height/2.0);
         priDoor.show();
         secDoor.show();
-        if(gateDelay) enemy.show();
-        if(gateDelay) for(TreasureBox t:treasureBoxes) t.show();
+        if(gateDelay && enemy.isAlive()) enemy.show();
+        for(TreasureBox t:treasureBoxes) t.show();
         for(Wall w:walls) { w.show(); }
         for(River r : rivers) { r.show(); }
     }
@@ -44,7 +44,10 @@ public class BattleRoom implements Room {
         if(!priDoor.clash(player) && !secDoor.clash(player)) gateDelay = true;
         if(priDoor.clash(player) && priDoor.getOpen() && gateDelay ) return 1;
         if(secDoor.clash(player) && secDoor.getOpen() && gateDelay) return 3;
-        
+        if(enemy.clash(player) && enemy.isAlive()) {
+            enemy.dead(); priDoor.setterOpen(); secDoor.setterOpen();
+            player.win ++ ;
+        }
         return 0;
     }
     public void setterGateDelay(Boolean b) {
@@ -53,9 +56,15 @@ public class BattleRoom implements Room {
     public boolean getterGateDelay() {
         return this.gateDelay;
     }
-    public void entry(Player player) {
-        player.setterPosx(priDoor.getPosX());
-        player.setterPosy(priDoor.getPosY());
+    public void entry(Player player,Boolean backflag) {
+        if(backflag) {
+            player.setterPosx(secDoor.getPosX());
+            player.setterPosy(secDoor.getPosY());
+        }
+        else {
+            player.setterPosx(priDoor.getPosX());
+            player.setterPosy(priDoor.getPosY());
+        }
         gateDelay = false;
     }
 }

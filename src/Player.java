@@ -12,6 +12,7 @@ public class Player {
     private int coin,speed;
     private double health;
     private Rectangle bounds;
+    private int win = 0;
     Messege messegeCoin,messegeHealth;
     Point playerPos;
     public Player (Point playerPos,int coin,int health,int speed,Properties GAME_PROPS,Properties MESSAGE_PROPS) {

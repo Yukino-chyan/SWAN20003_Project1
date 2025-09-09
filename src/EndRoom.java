@@ -41,12 +41,12 @@ public class EndRoom implements Room {
     public Doors getPriDoors() { return doorToB; }
     public Doors getSecDoors() { return doorToB; }
     public int clashTest(Player player) {
+        if(!doorToB.clash(player)) { gateDelay = true; }
         if(doorToB.clash(player) && gateDelay) return 1;
         if(restartArea.clash(player)) return 2;
-        gateDelay = true;
         return 0;
     }
-    public void entry(Player player) {
+    public void entry(Player player,Boolean backflag) {
         player.setterPosx(doorToB.getPosX());
         player.setterPosy(doorToB.getPosY());
         gateDelay = false;

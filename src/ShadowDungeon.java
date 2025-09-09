@@ -81,12 +81,23 @@ public class ShadowDungeon extends AbstractGame {
         if(input.isDown(Keys.R)){
             prepRoom.getSecDoors().setterOpen();
         }
-        if(currentRoom.clashTest(player) == 1){
+        int val = currentRoom.clashTest(player);
+        if(val == 1){
             Doors clashDoor = currentRoom.getPriDoors();
             RoomType to = clashDoor.getToRoom();
             Room toRoom = rooms.get(to);
             currentRoom = toRoom;
-            toRoom.entry(player);
+            currentRoom.entry(player,true);
+        }
+        else if(val == 2){
+
+        }
+        else if(val == 3){
+            Doors clashDoor = currentRoom.getSecDoors();
+            RoomType to = clashDoor.getToRoom();
+            Room toRoom = rooms.get(to);
+            currentRoom = toRoom;
+            currentRoom.entry(player,false);
         }
         currentRoom.show(input);
         player.show(input);

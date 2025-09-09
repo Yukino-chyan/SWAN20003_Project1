@@ -40,12 +40,12 @@ public class PrepRoom implements Room {
     public Doors getPriDoors() { return doorToA; }
     public Doors getSecDoors() { return doorToA; }
     public int clashTest(Player player) {
-        if(doorToA.clash(player) && doorToA.getOpen() && gateDelay) return 1;
+        if(!doorToA.clash(player)) { gateDelay = true; }
+        if(doorToA.clash(player) && doorToA.getOpen() && gateDelay) return 3;
         if(restartArea.clash(player)) return 2;
-        gateDelay = true;
         return 0;
     }
-    public void entry(Player player) {
+    public void entry(Player player,Boolean backflag) {
         player.setterPosx(doorToA.getPosX());
         player.setterPosy(doorToA.getPosY());
         gateDelay = false;
