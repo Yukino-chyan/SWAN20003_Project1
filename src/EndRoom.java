@@ -9,12 +9,12 @@ import bagel.Window;
 public class EndRoom implements Room {
     private final Properties GAME_PROPS;
     private final Properties MESSAGE_PROPS;
-    private Doors doorToA;
+    private Doors doorToB;
     private Restart_Area restartArea;
     private Messege congratesMessege,gameoverMessege;
     boolean winFlag = false;
-    public EndRoom(Doors doorToA,Point restartPos,Properties GAME_PROPS, Properties MESSAGE_PROPS) {
-        this.doorToA = doorToA;
+    public EndRoom(Doors doorToB,Point restartPos,Properties GAME_PROPS, Properties MESSAGE_PROPS) {
+        this.doorToB = doorToB;
         this.restartArea = new Restart_Area(restartPos);
         this.GAME_PROPS = GAME_PROPS;
         this.MESSAGE_PROPS = MESSAGE_PROPS;
@@ -29,14 +29,14 @@ public class EndRoom implements Room {
                 new Point (Window.getWidth()/2.0,Double.parseDouble(GAME_PROPS.getProperty("title.y"))), -1.0, true
         );
     }
-    public RoomType id() { return RoomType.PREP; }
+    public RoomType id() { return RoomType.END; }
     public void show(Input input) {
         bg.draw(width/2,height/2);
         restartArea.show();
-        doorToA.show();
+        doorToB.show();
         if(!winFlag) gameoverMessege.show();
         else congratesMessege.show();
     }
-    public Doors getPriDoors() { return doorToA; }
-    public Doors getSecDoors() { return doorToA; }
+    public Doors getPriDoors() { return doorToB; }
+    public Doors getSecDoors() { return doorToB; }
 }

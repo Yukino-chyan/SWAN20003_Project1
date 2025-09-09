@@ -1,17 +1,19 @@
 import bagel.*;
 import bagel.Image;
 import bagel.util.Point;
-
+import bagel.util.Rectangle;
 public class Doors {
     private Point pos;
     private boolean open;
     private RoomType toRoom;
     private final Image lockedImg = new Image("res/locked_door.png");
     private final Image openImg = new Image("res/unlocked_door.png");
+    private final Rectangle rect;
     public Doors(Point pos,RoomType toRoom) {
         this.pos = pos;
         open = false;
         this.toRoom = toRoom;
+        this.rect = lockedImg.getBoundingBoxAt(pos);
     }
     public void show() {
         if(open) openImg.draw(pos.x,pos.y);

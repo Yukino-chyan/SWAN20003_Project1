@@ -1,7 +1,7 @@
 import bagel.*;
 import bagel.Image;
 import bagel.util.Point;
-
+import bagel.util.Rectangle;
 import java.util.Properties;
 
 public class Player {
@@ -55,5 +55,11 @@ public class Player {
     }
     public double getterSpeed(){
         return speed;
+    }
+    public Rectangle getPlayerPos(Input input){
+        if(input.getMouseX()>playerPos.x){
+            return playerLeft.getBoundingBoxAt(playerPos);
+        }
+        else return playerRight.getBoundingBoxAt(playerPos);
     }
 }

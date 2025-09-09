@@ -1,5 +1,6 @@
 import bagel.*;
 import bagel.util.Point;
+import bagel.util.Rectangle;
 
 import java.lang.reflect.Member;
 import java.util.ArrayList;
@@ -48,7 +49,7 @@ public class ShadowDungeon extends AbstractGame {
         tmpWalls = IOUtils.parseWalls(GAME_PROPS.getProperty("wall.B"));
         tmpRivers = IOUtils.parseRivers(GAME_PROPS.getProperty("river.B"));
         roomB = new BattleRoom(tmpPri,tmpSec,tmpTreasure,enemy,tmpWalls,tmpRivers);
-        currentRoom = endRoom;
+        currentRoom = prepRoom;
     }
     /**
      * Render the relevant screen based on the keyboard input given by the user and the status of the gameplay.
@@ -59,21 +60,25 @@ public class ShadowDungeon extends AbstractGame {
         if (input.wasPressed(Keys.ESCAPE)) {
             Window.close();
         }
+        Rectangle rectangle = player.getPlayerPos(input);
+        double heightPlayer = rectangle.bottom()-rectangle.top();
+        double weightPlayer = rectangle.right()-rectangle.left();
         if(input.isDown(Keys.W)){
-            player.setterPosy(max(0,player.getterPosy()-player.getterSpeed()));
+            player.setterPosy(max(heightPlayer/2.0,player.getterPosy()-player.getterSpeed()));
         }
         if(input.isDown(Keys.A)){
-            player.setterPosx(max(0,player.getterPosx()-player.getterSpeed()));
+            player.setterPosx(max(weightPlayer/2.0,player.getterPosx()-player.getterSpeed()));
         }
         if(input.isDown(Keys.S)){
-            player.setterPosy(min(Window.getHeight(),player.getterPosy()+player.getterSpeed()));
+            player.setterPosy(min(Window.getHeight()-heightPlayer/2.0,player.getterPosy()+player.getterSpeed()));
         }
         if(input.isDown(Keys.D)){
-            player.setterPosx(min(Window.getWidth(),player.getterPosx()+player.getterSpeed()));
+            player.setterPosx(min(Window.getWidth()-weightPlayer/2.0,player.getterPosx()+player.getterSpeed()));
         }
         if(input.isDown(Keys.R)){
             prepRoom.getSecDoors().setterOpen();
         }
+        
         currentRoom.show(input);
         player.show(input);
     }
