@@ -28,5 +28,8 @@ public class TreasureBox {
     public void setOpen(Boolean open) {
         this.open = open;
     }
+    public void reset(){
+        open = false;
+    }
 }
 

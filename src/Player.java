@@ -149,5 +149,11 @@ public class Player {
     public double getHealth(){
         return health;
     }
-    
+    public void reset(){
+        coin = 0;
+        health = 100.0;
+        messegeCoin.setNum(coin);
+        messegeHealth.setNum(health);
+        win = 0;
+    }
 }

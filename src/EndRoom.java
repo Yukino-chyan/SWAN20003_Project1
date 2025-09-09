@@ -56,4 +56,8 @@ public class EndRoom implements Room {
         player.setterPosy(doorToB.getPosY());
         gateDelay = false;
     }
+    public void reset() {
+        doorToB.reset();
+        gateDelay = false;
+    }
 }

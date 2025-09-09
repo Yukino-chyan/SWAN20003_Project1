@@ -23,4 +23,7 @@ public class KeyBulletKin {
     public void dead(){
         isalive = false;
     }
+    public void reset(){
+        isalive = true;
+    }
 }

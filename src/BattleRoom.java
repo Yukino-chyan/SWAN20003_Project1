@@ -77,4 +77,11 @@ public class BattleRoom implements Room {
         }
         gateDelay = false;
     }
+    public void reset(){
+        priDoor.reset();
+        secDoor.reset();
+        enemy.reset();
+        for(TreasureBox t:treasureBoxes) { t.reset(); }
+        gateDelay = false;
+    }
 }

@@ -50,4 +50,8 @@ public class PrepRoom implements Room {
         player.setterPosy(doorToA.getPosY());
         gateDelay = false;
     }
+    public void reset() {
+        doorToA.reset();
+        gateDelay = false;
+    }
 }

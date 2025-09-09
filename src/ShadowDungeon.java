@@ -81,8 +81,13 @@ public class ShadowDungeon extends AbstractGame {
             currentRoom = toRoom;
             currentRoom.entry(player,true);
         }
-        else if(val == 2 || player.getHealth() == 0){
+        else if(val == 2 && input.isDown(Keys.ENTER)){
             player.reset();
+            prepRoom.reset();
+            roomA.reset();
+            roomB.reset();
+            endRoom.reset();
+            currentRoom = prepRoom;
         }
         else if(val == 3){
             Doors clashDoor = currentRoom.getSecDoors();

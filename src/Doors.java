@@ -3,14 +3,13 @@ import bagel.util.Point;
 import bagel.util.Rectangle;
 public class Doors {
     private Point pos;
-    private boolean open;
+    private boolean open = false;
     private RoomType toRoom;
     private final Image lockedImg = new Image("res/locked_door.png");
     private final Image openImg = new Image("res/unlocked_door.png");
     private final Rectangle rect;
     public Doors(Point pos,RoomType toRoom) {
         this.pos = pos;
-        open = false;
         this.toRoom = toRoom;
         this.rect = lockedImg.getBoundingBoxAt(pos);
     }
@@ -38,5 +37,8 @@ public class Doors {
     }
     public Boolean clash(Player player) {
         return rect.intersects(player.getterBounds());
+    }
+    public void reset(){
+        open = false;
     }
 }
