@@ -108,7 +108,14 @@ public class ShadowDungeon extends AbstractGame {
                 }
             }
         }
-        if(player.getWin() == 1) endRoom.setWinFlag(true);
+        if(player.getHealth() <= 0){
+            endRoom.setWinFlag(false);
+            currentRoom = endRoom;
+        }
+        if(player.getWin() == 2) {
+            endRoom.setWinFlag(true);
+            player.setWin(0);
+        }
         currentRoom.show(input);
         player.show(input);
     }
