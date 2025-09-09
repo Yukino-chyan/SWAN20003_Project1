@@ -14,7 +14,16 @@ public class Doors {
         this.toRoom = toRoom;
     }
     public void show() {
-        if(open == true) openImg.draw(pos.x,pos.y);
+        if(open) openImg.draw(pos.x,pos.y);
         else lockedImg.draw(pos.x,pos.y);
+    }
+    public void setterOpen() {
+        open = true;
+    }
+    public void setterClosed() {
+        open = false;
+    }
+    public RoomType getToRoom() {
+        return toRoom;
     }
 }

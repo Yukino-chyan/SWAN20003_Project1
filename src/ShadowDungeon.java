@@ -3,8 +3,12 @@ import bagel.util.Point;
 
 import java.lang.reflect.Member;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.Properties;
+
+import static java.lang.Math.max;
+import static java.lang.Math.min;
 
 public class ShadowDungeon extends AbstractGame {
 
@@ -28,7 +32,21 @@ public class ShadowDungeon extends AbstractGame {
         Doors tmp = IOUtils.parseDoors(GAME_PROPS.getProperty("door.prep"));
         Point restartPos = IOUtils.parseCoords(GAME_PROPS.getProperty("restartarea.prep"));
         prepRoom = new PrepRoom(tmp,restartPos,GAME_PROPS,MESSAGE_PROPS);
-        currentRoom = prepRoom;
+        Doors tmpPri = IOUtils.parseDoors(GAME_PROPS.getProperty("primarydoor.A"));
+        Doors tmpSec = IOUtils.parseDoors(GAME_PROPS.getProperty("secondarydoor.A"));
+        List<TreasureBox> tmpTreasure = IOUtils.parseTreasureBox(GAME_PROPS.getProperty("treasurebox.A"));
+        KeyBulletKin enemy = IOUtils.parseKeyBulletKin(GAME_PROPS.getProperty("keyBulletKin.A"));
+        List<Wall> tmpWalls = IOUtils.parseWalls(GAME_PROPS.getProperty("wall.A"));
+        List<River> tmpRivers = IOUtils.parseRivers(GAME_PROPS.getProperty("river.A"));
+        roomA = new BattleRoom(tmpPri,tmpSec,tmpTreasure,enemy,tmpWalls,tmpRivers);
+        tmpPri = IOUtils.parseDoors(GAME_PROPS.getProperty("primarydoor.B"));
+        tmpSec = IOUtils.parseDoors(GAME_PROPS.getProperty("secondarydoor.B"));
+        tmpTreasure = IOUtils.parseTreasureBox(GAME_PROPS.getProperty("treasurebox.B"));
+        enemy = IOUtils.parseKeyBulletKin(GAME_PROPS.getProperty("keyBulletKin.B"));
+        tmpWalls = IOUtils.parseWalls(GAME_PROPS.getProperty("wall.B"));
+        tmpRivers = IOUtils.parseRivers(GAME_PROPS.getProperty("river.B"));
+        roomB = new BattleRoom(tmpPri,tmpSec,tmpTreasure,enemy,tmpWalls,tmpRivers);
+        currentRoom = roomB;
     }
     /**
      * Render the relevant screen based on the keyboard input given by the user and the status of the gameplay.
@@ -39,21 +57,23 @@ public class ShadowDungeon extends AbstractGame {
         if (input.wasPressed(Keys.ESCAPE)) {
             Window.close();
         }
-        currentRoom.show(input);
-        player.show(input);
         if(input.isDown(Keys.W)){
-            player.setterPosy(player.getterPosy()-player.getterSpeed());
+            player.setterPosy(max(0,player.getterPosy()-player.getterSpeed()));
         }
         if(input.isDown(Keys.A)){
-            player.setterPosx(player.getterPosx()-player.getterSpeed());
+            player.setterPosx(max(0,player.getterPosx()-player.getterSpeed()));
         }
         if(input.isDown(Keys.S)){
-            player.setterPosy(player.getterPosy()+player.getterSpeed());
+            player.setterPosy(min(Window.getHeight(),player.getterPosy()+player.getterSpeed()));
         }
         if(input.isDown(Keys.D)){
-            player.setterPosx(player.getterPosx()+player.getterSpeed());
+            player.setterPosx(min(Window.getWidth(),player.getterPosx()+player.getterSpeed()));
         }
-
+        if(input.isDown(Keys.R)){
+            prepRoom.getSecDoors().setterOpen();
+        }
+        currentRoom.show(input);
+        player.show(input);
     }
     /**
      * The main entry point of the Shadow Dungeon game.

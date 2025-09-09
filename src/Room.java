@@ -9,4 +9,6 @@ public interface Room {
     public int height = Window.getHeight();
     RoomType id();
     void show(Input input);
+    Doors getPriDoors();
+    Doors getSecDoors();
 }

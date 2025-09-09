@@ -9,7 +9,7 @@ import bagel.Window;
 public class PrepRoom implements Room {
     private final Properties GAME_PROPS;
     private final Properties MESSAGE_PROPS;
-    private final Doors doorToA;
+    private Doors doorToA;
     private final Image restartImg = new Image("res/restart_area.png");
     private final Point restartPos;
     private Messege title,moveMessege;
@@ -37,4 +37,6 @@ public class PrepRoom implements Room {
         title.show();
         moveMessege.show();
     }
+    public Doors getPriDoors() { return doorToA; }
+    public Doors getSecDoors() { return doorToA; }
 }
