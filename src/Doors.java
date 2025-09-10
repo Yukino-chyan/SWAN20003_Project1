@@ -29,9 +29,6 @@ public class Doors {
     public void setterOpen() {
         open = true;
     }
-    public void setterClosed() {
-        open = false;
-    }
     public RoomType getToRoom() {
         return toRoom;
     }

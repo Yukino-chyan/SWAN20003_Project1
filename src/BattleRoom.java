@@ -18,7 +18,6 @@ public class BattleRoom implements Room {
     private KeyBulletKin enemy;
     private final List<Wall> walls = new ArrayList<>();
     private final List<River> rivers = new ArrayList<>();
-    private String id;
     BattleRoom(Doors priDoor,Doors secDoor,List<TreasureBox> treasureBoxes,KeyBulletKin enemy,List<Wall> walls,List<River> rivers) {
         this.priDoor = priDoor;
         this.secDoor = secDoor;
@@ -26,10 +25,6 @@ public class BattleRoom implements Room {
         this.enemy = enemy;
         this.walls.addAll(walls);
         this.rivers.addAll(rivers);
-    }
-    public RoomType id() {
-        RoomType too = RoomType.toRoomType(this.id);
-        return too;
     }
     public Doors getPriDoors() { return priDoor; }
     public Doors getSecDoors() { return secDoor; }
@@ -56,12 +51,6 @@ public class BattleRoom implements Room {
         for(River r : rivers) { if(r.clash(player)) return 4; }
         for(TreasureBox t:treasureBoxes) { if(t.clash(player)) return 5; }
         return 0;
-    }
-    public void setterGateDelay(Boolean b) {
-        this.gateDelay = b;
-    }
-    public boolean getterGateDelay() {
-        return this.gateDelay;
     }
     public List<TreasureBox> getTreasureBoxes() {
         return treasureBoxes;

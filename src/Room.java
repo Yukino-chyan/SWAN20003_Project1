@@ -7,7 +7,6 @@ public interface Room {
     public Image bg = new Image("res/background.png");
     public int width = Window.getWidth();
     public int height = Window.getHeight();
-    RoomType id();
     void show(Input input);
     Doors getPriDoors();
     Doors getSecDoors();

@@ -3,7 +3,6 @@ import bagel.util.Point;
 import bagel.util.Rectangle;
 
 public class Wall {
-
     private Point pos;
     private Image wallImage = new Image("res/wall.png");
     private Rectangle rect;

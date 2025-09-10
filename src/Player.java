@@ -48,6 +48,7 @@ public class Player {
         messegeCoin.show();
         messegeHealth.show();
     }
+    //The move logic: when player move, use this method
     public void move(Input input, List<Wall> walls){
         double dx = 0, dy = 0;
         if (input.isDown(Keys.W)) dy -= speed;
@@ -82,6 +83,7 @@ public class Player {
             clampY(input);
         }
     }
+    //when move in x-axis, this ensure that players do not walk off the screen.
     private void clampX(Input input) {
         Rectangle b = getterBounds();
         double halfW = (b.right() - b.left()) / 2.0;
@@ -94,6 +96,7 @@ public class Player {
             setterBounds(getPlayerPos(input));
         }
     }
+    //when move in y-axis, this ensure that players do not walk off the screen.
     private void clampY(Input input) {
         Rectangle b = getterBounds();
         double halfH = (b.bottom() - b.top()) / 2.0;
@@ -113,15 +116,6 @@ public class Player {
     }
     public void setterBounds(Rectangle bounds){
         this.bounds = bounds;
-    }
-    public double getterPosx (){
-        return playerPos.x;
-    }
-    public double getterPosy (){
-        return playerPos.y;
-    }
-    public double getterSpeed(){
-        return speed;
     }
     public Rectangle getterBounds(){
         return bounds;

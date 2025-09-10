@@ -29,7 +29,6 @@ public class PrepRoom implements Room {
                 new Point (Window.getWidth()/2.0,Double.parseDouble(GAME_PROPS.getProperty("moveMessage.y"))), -1.0, true
         );
     }
-    public RoomType id() { return RoomType.PREP; }
     public void show(Input input) {
         bg.draw(width/2,height/2);
         restartArea.show();
